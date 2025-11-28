@@ -15,11 +15,12 @@ import {
   AdjustDifficultyInput,
   AdjustDifficultyOutput,
 } from '@/ai/flows/adaptive-learning-path';
+import { textToSpeech, TextToSpeechOutput } from '@/ai/flows/text-to-speech';
 import { z } from 'zod';
 
 export async function generateSpeechTopicAction(
   input: SpeechTopicInput
-): Promise<SpeechTopicOutput | { error: string }> {
+): Promise<(SpeechTopicOutput & TextToSpeechOutput) | { error: string }> {
   try {
     const validatedInput = z.object({
       difficulty: z.enum(['easy', 'medium', 'hard']),
@@ -29,7 +30,16 @@ export async function generateSpeechTopicAction(
       return { error: 'Invalid input.' };
     }
     
-    return await generateSpeechTopic(validatedInput.data);
+    const topicResult = await generateSpeechTopic(validatedInput.data);
+
+    const topicTextForSpeech = `Your topic is: ${topicResult.topic}`;
+    const audioResult = await textToSpeech(topicTextForSpeech);
+
+    return {
+      ...topicResult,
+      ...audioResult
+    };
+
   } catch (e) {
     console.error(e);
     return { error: 'Failed to generate speech topic. Please try again.' };

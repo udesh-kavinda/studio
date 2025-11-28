@@ -1,20 +1,23 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { generateSpeechTopicAction } from '@/lib/actions';
 import type { SpeechTopicOutput } from '@/ai/flows/impromptu-speech-topic-generation';
-import { Loader2, Wand2 } from 'lucide-react';
+import { Loader2, Wand2, Volume2 } from 'lucide-react';
+import type { TextToSpeechOutput } from '@/ai/flows/text-to-speech';
 
 type Difficulty = 'easy' | 'medium' | 'hard';
+type TopicResult = SpeechTopicOutput & TextToSpeechOutput;
 
 export default function SpeechTopicGeneratorPage() {
   const [difficulty, setDifficulty] = useState<Difficulty>('easy');
-  const [topic, setTopic] = useState<SpeechTopicOutput | null>(null);
+  const [topic, setTopic] = useState<TopicResult | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const audioRef = useRef<HTMLAudioElement>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -32,8 +35,20 @@ export default function SpeechTopicGeneratorPage() {
     setLoading(false);
   };
 
+  useEffect(() => {
+    if (topic?.audio && audioRef.current) {
+      audioRef.current.src = topic.audio;
+      audioRef.current.play().catch(e => console.error("Audio playback failed:", e));
+    }
+  }, [topic]);
+
+  const playAudio = () => {
+    audioRef.current?.play().catch(e => console.error("Audio playback failed:", e));
+  };
+
   return (
     <div className="space-y-8 max-w-2xl mx-auto">
+       <audio ref={audioRef} className="hidden" />
       <div>
         <h1 className="text-3xl font-headline font-bold">Impromptu Speech Topic Generator</h1>
         <p className="text-muted-foreground">
@@ -83,8 +98,15 @@ export default function SpeechTopicGeneratorPage() {
       {topic && (
         <Card className="animate-in fade-in">
           <CardHeader>
-            <CardTitle className="font-headline text-primary">{topic.topic}</CardTitle>
-            <CardDescription>Your generated topic</CardDescription>
+            <div className="flex justify-between items-start">
+              <div>
+                <CardTitle className="font-headline text-primary">{topic.topic}</CardTitle>
+                <CardDescription>Your generated topic</CardDescription>
+              </div>
+              <Button variant="ghost" size="icon" onClick={playAudio} aria-label="Play topic audio">
+                <Volume2 className="size-5" />
+              </Button>
+            </div>
           </CardHeader>
           {topic.keyPoints && topic.keyPoints.length > 0 && (
             <CardContent>
