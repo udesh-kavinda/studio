@@ -40,11 +40,11 @@ const prompt = ai.definePrompt({
   - Medium: A more specific topic with some suggested key points.
   - Hard: A challenging topic with detailed key points for a structured speech.
 
-  {{#if (eq difficulty \"medium\")}}
+  {{#if (eq difficulty 'medium')}}
   Also provide 2-3 key points to help guide the speaker.
   {{/if}}
 
-    {{#if (eq difficulty \"hard\")}}
+    {{#if (eq difficulty 'hard')}}
   Also provide 3-5 detailed key points to help the speaker create a well-structured speech.
   {{/if}}
 
