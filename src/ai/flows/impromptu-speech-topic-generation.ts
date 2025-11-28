@@ -40,15 +40,15 @@ const prompt = ai.definePrompt({
   - Medium: A more specific topic with some suggested key points.
   - Hard: A challenging topic with detailed key points for a structured speech.
 
-  {{#if (eq difficulty 'medium')}}
+  {{#if medium}}
   Also provide 2-3 key points to help guide the speaker.
   {{/if}}
 
-    {{#if (eq difficulty 'hard')}}
+  {{#if hard}}
   Also provide 3-5 detailed key points to help the speaker create a well-structured speech.
   {{/if}}
 
-  Topic:`, // Removed example topics
+  Topic:`,
 });
 
 const generateSpeechTopicFlow = ai.defineFlow(
@@ -58,7 +58,13 @@ const generateSpeechTopicFlow = ai.defineFlow(
     outputSchema: SpeechTopicOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
+    const promptInput = {
+      ...input,
+      easy: input.difficulty === 'easy',
+      medium: input.difficulty === 'medium',
+      hard: input.difficulty === 'hard',
+    };
+    const {output} = await prompt(promptInput);
     return output!;
   }
 );
