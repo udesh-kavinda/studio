@@ -27,22 +27,20 @@ export function MainNav() {
     <SidebarMenu>
       {navItems.map((item) => (
         <SidebarMenuItem key={item.href}>
-          <Link href={item.href} legacyBehavior passHref>
-            <SidebarMenuButton
-              asChild
-              isActive={pathname === item.href}
-              tooltip={item.label}
-              className={cn(
-                'group-data-[collapsible=icon]:justify-center',
-                pathname === item.href ? 'bg-sidebar-accent' : ''
-              )}
-            >
-              <a>
-                <item.icon className="h-5 w-5" />
-                <span className="group-data-[collapsible=icon]:hidden">{item.label}</span>
-              </a>
-            </SidebarMenuButton>
-          </Link>
+          <SidebarMenuButton
+            asChild
+            isActive={pathname === item.href}
+            tooltip={item.label}
+            className={cn(
+              'group-data-[collapsible=icon]:justify-center',
+              pathname === item.href ? 'bg-sidebar-accent' : ''
+            )}
+          >
+            <Link href={item.href}>
+              <item.icon className="h-5 w-5" />
+              <span className="group-data-[collapsible=icon]:hidden">{item.label}</span>
+            </Link>
+          </SidebarMenuButton>
         </SidebarMenuItem>
       ))}
     </SidebarMenu>
