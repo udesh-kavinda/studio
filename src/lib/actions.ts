@@ -32,7 +32,7 @@ export async function generateSpeechTopicAction(
     
     const topicResult = await generateSpeechTopic(validatedInput.data);
 
-    const topicTextForSpeech = `Your topic is: ${topicResult.topic}`;
+    const topicTextForSpeech = `${topicResult.topic}, Toastmaster Udesh, ${topicResult.topic}, Toastmaster Udesh.`;
     const audioResult = await textToSpeech(topicTextForSpeech);
 
     return {
