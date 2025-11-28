@@ -36,16 +36,16 @@ const prompt = ai.definePrompt({
   Generate a topic for an impromptu speech with the specified difficulty level: {{difficulty}}.
 
   Difficulty levels:
-  - Easy: A broad topic with minimal guidance.
+  - Easy: A broad topic with a few key points.
   - Medium: A more specific topic with some suggested key points.
-  - Hard: A challenging topic with detailed key points for a structured speech.
+  - Hard: A challenging topic with no key points for guidance.
+
+  {{#if easy}}
+  Also provide 1-2 key points to help guide the speaker.
+  {{/if}}
 
   {{#if medium}}
   Also provide 2-3 key points to help guide the speaker.
-  {{/if}}
-
-  {{#if hard}}
-  Also provide 3-5 detailed key points to help the speaker create a well-structured speech.
   {{/if}}
 
   Topic:`,
