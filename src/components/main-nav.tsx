@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
-  LayoutDashboard,
+  Home,
   ArrowRightLeft,
   Mic,
   BookHeadphones,
@@ -13,7 +13,7 @@ import { SidebarMenu, SidebarMenuItem, SidebarMenuButton } from '@/components/ui
 import { cn } from '@/lib/utils';
 
 const navItems = [
-  { href: '/', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/', label: 'Home', icon: Home },
   { href: '/currency-converter', label: 'Currency Converter', icon: ArrowRightLeft },
   { href: '/speech-topic-generator', label: 'Speech Topics', icon: Mic },
   { href: '/dictation-practice', label: 'Dictation Practice', icon: BookHeadphones },

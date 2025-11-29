@@ -1,95 +1,63 @@
 import Link from 'next/link';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   ArrowRightLeft,
   BookText,
-  LayoutDashboard,
   Mic,
   BookHeadphones,
   ArrowRight,
 } from 'lucide-react';
-import { DictationAccuracyChart } from '@/components/dictation-accuracy-chart';
 
 const features = [
   {
     title: 'Currency-to-Text',
     description: 'Convert currency numbers to words.',
     href: '/currency-converter',
-    icon: <ArrowRightLeft className="size-8 text-primary" />,
+    icon: <ArrowRightLeft className="size-10 text-primary" />,
   },
   {
     title: 'Speech Topic Generator',
     description: 'Get topics for impromptu speeches.',
     href: '/speech-topic-generator',
-    icon: <Mic className="size-8 text-primary" />,
+    icon: <Mic className="size-10 text-primary" />,
   },
   {
     title: 'Dictation Practice',
     description: 'Practice dictation with AI analysis.',
     href: '/dictation-practice',
-    icon: <BookHeadphones className="size-8 text-primary" />,
+    icon: <BookHeadphones className="size-10 text-primary" />,
   },
   {
     title: 'Vocabulary Builder',
     description: 'Create and practice word lists.',
     href: '/vocabulary-builder',
-    icon: <BookText className="size-8 text-primary" />,
+    icon: <BookText className="size-10 text-primary" />,
   },
 ];
 
-export default function DashboardPage() {
+export default function HomePage() {
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-headline font-bold">Dashboard</h1>
-        <p className="text-muted-foreground">
-          Welcome back! Here&apos;s a summary of your progress.
+    <div className="flex flex-col h-full">
+      <div className="text-center py-8 md:py-12">
+        <h1 className="text-4xl md:text-5xl font-headline font-bold">Helper-E</h1>
+        <p className="text-muted-foreground mt-2">
+          Your personal learning assistant.
         </p>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <BookText className="size-5" />
-              Vocabulary Size
-            </CardTitle>
-            <CardDescription>Total words you are tracking</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <p className="text-4xl font-bold">120</p>
-            <p className="text-xs text-muted-foreground">+20 from last month</p>
-          </CardContent>
-        </Card>
-        <Card className="lg:col-span-2">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <BookHeadphones className="size-5" />
-              Dictation Accuracy
-            </CardTitle>
-            <CardDescription>Your weekly accuracy trend</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <DictationAccuracyChart />
-          </CardContent>
-        </Card>
-      </div>
-
-      <div>
-        <h2 className="text-2xl font-headline font-semibold mb-4">Tools</h2>
-        <div className="grid gap-6 md:grid-cols-2">
+      <div className="flex-1">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
           {features.map((feature) => (
-            <Link href={feature.href} key={feature.href}>
-              <Card className="hover:border-primary/80 hover:bg-accent transition-all group">
-                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-lg font-medium font-headline">{feature.title}</CardTitle>
-                  {feature.icon}
+            <Link href={feature.href} key={feature.href} className="flex">
+              <Card className="w-full hover:border-primary/80 hover:bg-accent transition-all group flex flex-col">
+                <CardHeader className="flex-1">
+                  <div className="flex justify-center mb-4">
+                    {feature.icon}
+                  </div>
+                  <CardTitle className="text-xl font-headline text-center">{feature.title}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm text-muted-foreground">{feature.description}</p>
-                  <div className="flex items-center gap-2 mt-4 text-sm font-semibold text-primary group-hover:translate-x-1 transition-transform">
-                    Go to tool <ArrowRight className="size-4" />
-                  </div>
+                  <p className="text-sm text-muted-foreground text-center">{feature.description}</p>
                 </CardContent>
               </Card>
             </Link>
