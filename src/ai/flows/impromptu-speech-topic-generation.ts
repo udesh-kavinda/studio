@@ -23,7 +23,7 @@ const SpeechTopicOutputSchema = z.object({
     .array(z.string())
     .optional()
     .describe(
-      'Optional key points to guide the speech, fewer key points for lower difficulty.'
+      'Optional key points to help guide the structure of the speech.'
     ),
   speech: z
     .string()
@@ -47,9 +47,9 @@ const prompt = ai.definePrompt({
   Generate a topic for an impromptu speech with the specified difficulty level: {{{difficulty}}}.
   Also, generate a sample speech for the topic that is approximately 1-2 minutes long.
 
-  Difficulty levels:
-  - Easy: A broad topic. Also provide 1-2 key points to help guide the speaker.
-  - Medium: A more specific topic. Also provide 2-3 key points to help guide the speaker.
+  Difficulty levels and guidance:
+  - Easy: A broad topic. Also provide 1-2 guiding points to help the speaker structure their speech (e.g., an opening question, a point for the body, and a concluding thought).
+  - Medium: A more specific topic. Also provide 2-3 guiding points to help the speaker structure their speech.
   - Hard: A challenging or abstract topic. Do not provide any key points.
 
   Topic:`,
