@@ -208,7 +208,7 @@ export default function VocabularyBuilderPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-1 space-y-6 lg:sticky top-8 self-start">
+        <div className="lg:col-span-1 lg:sticky top-8 self-start space-y-6">
           <Card>
             <CardHeader>
               <CardTitle>Start Practice</CardTitle>
@@ -247,30 +247,28 @@ export default function VocabularyBuilderPage() {
               <p className="text-muted-foreground text-center">Your vocabulary list is empty. <br/>Add a new word to get started!</p>
             </Card>
           ) : (
-            <ScrollArea className="h-[60vh] pr-4">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {vocabList.map(item => (
-                    <Card key={item.id} className="flex flex-col">
-                    <CardHeader className="pb-4">
-                        <CardTitle className="font-headline text-primary">{item.word}</CardTitle>
-                    </CardHeader>
-                    <CardContent className="flex justify-end gap-2 pt-0 mt-auto">
-                        <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-primary" onClick={() => speak(item.word)}>
-                        <Volume2 className="size-4" />
-                        </Button>
-                        <Button
-                        variant="ghost"
-                        size="icon"
-                        className="text-muted-foreground hover:text-destructive"
-                        onClick={() => handleRemoveWord(item.id)}
-                        >
-                        <Trash2 className="size-4" />
-                        </Button>
-                    </CardContent>
-                    </Card>
-                ))}
-                </div>
-            </ScrollArea>
+             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {vocabList.map(item => (
+                <Card key={item.id} className="flex flex-col">
+                <CardHeader className="pb-4">
+                    <CardTitle className="font-headline text-primary">{item.word}</CardTitle>
+                </CardHeader>
+                <CardContent className="flex justify-end gap-2 pt-0 mt-auto">
+                    <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-primary" onClick={() => speak(item.word)}>
+                    <Volume2 className="size-4" />
+                    </Button>
+                    <Button
+                    variant="ghost"
+                    size="icon"
+                    className="text-muted-foreground hover:text-destructive"
+                    onClick={() => handleRemoveWord(item.id)}
+                    >
+                    <Trash2 className="size-4" />
+                    </Button>
+                </CardContent>
+                </Card>
+            ))}
+            </div>
           )}
         </div>
       </div>
