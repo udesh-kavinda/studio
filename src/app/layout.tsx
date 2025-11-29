@@ -10,6 +10,7 @@ import { BottomNav } from '@/components/bottom-nav';
 export const metadata: Metadata = {
   title: 'Helper-E',
   description: 'Your personal learning assistant for language and currency.',
+  manifest: '/manifest.webmanifest',
 };
 
 export default function RootLayout({
