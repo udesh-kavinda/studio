@@ -8,8 +8,6 @@ import { Trash2, Volume2, Play, CheckCircle2, XCircle, RotateCcw } from 'lucide-
 import { useLocalStorage } from '@/hooks/use-local-storage';
 import { textToSpeechAction } from '@/lib/actions';
 import { Progress } from '@/components/ui/progress';
-import { Badge } from '@/components/ui/badge';
-import { ScrollArea } from '@/components/ui/scroll-area';
 
 interface VocabItem {
   id: number;
@@ -198,17 +196,15 @@ export default function VocabularyBuilderPage() {
   }
 
   return (
-    <div className="space-y-8">
+    <div className="lg:grid lg:grid-cols-3 lg:gap-8 h-full">
       <audio ref={audioRef} className="hidden" />
-      <div>
-        <h1 className="text-3xl font-headline font-bold">Vocabulary Builder</h1>
-        <p className="text-muted-foreground">
-          Create word lists and practice your spelling with an interactive quiz.
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-1 lg:sticky top-8 self-start space-y-6">
+      <div className="lg:col-span-1 lg:sticky top-8 self-start space-y-6">
+         <div>
+            <h1 className="text-3xl font-headline font-bold">Vocabulary Builder</h1>
+            <p className="text-muted-foreground">
+            Create word lists and practice your spelling.
+            </p>
+        </div>
           <Card>
             <CardHeader>
               <CardTitle>Start Practice</CardTitle>
@@ -240,7 +236,7 @@ export default function VocabularyBuilderPage() {
           </Card>
         </div>
         
-        <div className="lg:col-span-2 space-y-4">
+        <div className="lg:col-span-2 space-y-4 mt-8 lg:mt-0">
           <h2 className="text-2xl font-headline font-semibold">Your Vocabulary List</h2>
           {vocabList.length === 0 ? (
             <Card className="flex items-center justify-center h-64">
@@ -271,7 +267,6 @@ export default function VocabularyBuilderPage() {
             </div>
           )}
         </div>
-      </div>
     </div>
   );
 }
