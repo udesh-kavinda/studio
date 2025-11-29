@@ -18,6 +18,21 @@ import {
 import { textToSpeech, TextToSpeechOutput } from '@/ai/flows/text-to-speech';
 import { z } from 'zod';
 
+export async function textToSpeechAction(
+  input: string
+): Promise<TextToSpeechOutput | { error: string }> {
+  try {
+    const validatedInput = z.string().min(1).safeParse(input);
+    if (!validatedInput.success) {
+      return { error: 'Invalid input.' };
+    }
+    return await textToSpeech(validatedInput.data);
+  } catch (e) {
+    console.error(e);
+    return { error: 'Failed to convert text to speech. Please try again.' };
+  }
+}
+
 export async function generateSpeechTopicAction(
   input: SpeechTopicInput
 ): Promise<(SpeechTopicOutput & TextToSpeechOutput) | { error: string }> {
@@ -32,8 +47,8 @@ export async function generateSpeechTopicAction(
     
     const topicResult = await generateSpeechTopic(validatedInput.data);
 
-    const topicTextForSpeech = `${topicResult.topic},,,,, Toastmaster Ůtheyish,,,,, ${topicResult.topic},,, Toastmaster Ûdhesh.`;
-    //ÛŨŪŬÜỦŮŰǓȔȖ
+    const topicTextForSpeech = `${topicResult.topic},,,,, Toastmaster udesh,,,,, ${topicResult.topic},,, Toastmaster udesh.`;
+
     const audioResult = await textToSpeech(topicTextForSpeech);
 
     return {
