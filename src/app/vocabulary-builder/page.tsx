@@ -13,7 +13,6 @@ import { Badge } from '@/components/ui/badge';
 interface VocabItem {
   id: number;
   word: string;
-  sentence: string;
 }
 
 interface SessionResult extends VocabItem {
@@ -23,14 +22,13 @@ interface SessionResult extends VocabItem {
 
 export default function VocabularyBuilderPage() {
   const [vocabList, setVocabList] = useLocalStorage<VocabItem[]>('vocab-list', [
-    { id: 1, word: 'ephemeral', sentence: 'The beauty of the cherry blossoms is ephemeral.' },
-    { id: 2, word: 'ubiquitous', sentence: 'Smartphones have become ubiquitous in modern society.' },
-    { id: 3, word: 'mellifluous', sentence: 'Her mellifluous voice captivated the audience.' },
-    { id: 4, word: 'pulchritudinous', sentence: 'The sunset over the ocean was pulchritudinous.' },
-    { id: 5, word: 'serendipity', sentence: 'Discovering the quaint cafe was a moment of pure serendipity.' },
+    { id: 1, word: 'ephemeral' },
+    { id: 2, word: 'ubiquitous' },
+    { id: 3, word: 'mellifluous' },
+    { id: 4, word: 'pulchritudinous' },
+    { id: 5, word: 'serendipity' },
   ]);
   const [newWord, setNewWord] = useState('');
-  const [newSentence, setNewSentence] = useState('');
   const audioRef = useRef<HTMLAudioElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -64,15 +62,13 @@ export default function VocabularyBuilderPage() {
   
   const handleAddWord = (e: React.FormEvent) => {
     e.preventDefault();
-    if (newWord && newSentence) {
+    if (newWord) {
       const newItem: VocabItem = {
         id: Date.now(),
         word: newWord,
-        sentence: newSentence,
       };
       setVocabList([newItem, ...vocabList]);
       setNewWord('');
-      setNewSentence('');
     }
   };
 
@@ -237,12 +233,6 @@ export default function VocabularyBuilderPage() {
                   onChange={(e) => setNewWord(e.target.value)}
                   required
                 />
-                <Input
-                  placeholder="Use it in a sentence..."
-                  value={newSentence}
-                  onChange={(e) => setNewSentence(e.target.value)}
-                  required
-                />
                 <Button type="submit" className="w-full">Add to Vocabulary</Button>
               </form>
             </CardContent>
@@ -259,11 +249,10 @@ export default function VocabularyBuilderPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {vocabList.map(item => (
                 <Card key={item.id} className="flex flex-col">
-                  <CardHeader className="flex-1 pb-4">
+                  <CardHeader className="pb-4">
                     <CardTitle className="font-headline text-primary">{item.word}</CardTitle>
-                    <CardDescription className="pt-2 italic">"{item.sentence}"</CardDescription>
                   </CardHeader>
-                  <CardContent className="flex justify-end gap-2 pt-0">
+                  <CardContent className="flex justify-end gap-2 pt-0 mt-auto">
                     <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-primary" onClick={() => speak(item.word)}>
                       <Volume2 className="size-4" />
                     </Button>
