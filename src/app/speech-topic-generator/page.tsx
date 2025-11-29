@@ -4,9 +4,10 @@ import { useState, useRef, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { generateSpeechTopicAction } from '@/lib/actions';
 import type { SpeechTopicOutput } from '@/ai/flows/impromptu-speech-topic-generation';
-import { Loader2, Wand2, Volume2 } from 'lucide-react';
+import { Loader2, Wand2, Volume2, BookOpen } from 'lucide-react';
 import type { TextToSpeechOutput } from '@/ai/flows/text-to-speech';
 
 type Difficulty = 'easy' | 'medium' | 'hard';
@@ -108,16 +109,35 @@ export default function SpeechTopicGeneratorPage() {
               </Button>
             </div>
           </CardHeader>
-          {topic.keyPoints && topic.keyPoints.length > 0 && (
-            <CardContent>
-              <h3 className="font-semibold mb-2">Key Points to Consider:</h3>
-              <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                {topic.keyPoints.map((point, index) => (
-                  <li key={index}>{point}</li>
-                ))}
-              </ul>
-            </CardContent>
-          )}
+          <CardContent>
+            {topic.keyPoints && topic.keyPoints.length > 0 && (
+                <div>
+                    <h3 className="font-semibold mb-2">Key Points to Consider:</h3>
+                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                        {topic.keyPoints.map((point, index) => (
+                        <li key={index}>{point}</li>
+                        ))}
+                    </ul>
+                </div>
+            )}
+            {topic.speech && (
+                 <Accordion type="single" collapsible className="w-full mt-4">
+                    <AccordionItem value="item-1">
+                        <AccordionTrigger>
+                            <span className='flex items-center gap-2 text-sm font-semibold'>
+                                <BookOpen className="size-4"/>
+                                Reveal Sample Speech
+                            </span>
+                        </AccordionTrigger>
+                        <AccordionContent>
+                            <p className="text-sm text-muted-foreground whitespace-pre-wrap leading-relaxed">
+                                {topic.speech}
+                            </p>
+                        </AccordionContent>
+                    </AccordionItem>
+                </Accordion>
+            )}
+          </CardContent>
         </Card>
       )}
     </div>
